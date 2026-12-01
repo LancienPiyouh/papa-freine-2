@@ -1,0 +1,80 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a1a3a"><title>Papa, freine ! 2 — La grande course des gobelins</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body class="menu-mode">
+<canvas id="world" aria-label="Descente en caddie en 3D"></canvas><div id="flash"></div><div id="splitline" hidden></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="face-ancien" viewBox="0 0 120 120">
+  <path d="M14 46 L2 34 L22 40Z M106 46 L118 34 L98 40Z" fill="#6b3f2a"/>
+  <path d="M10 62 L34 56 L30 70Z M110 62 L86 56 L90 70Z" fill="#7b3fb5"/>
+  <ellipse cx="60" cy="72" rx="32" ry="30" fill="#7b3fb5"/>
+  <path d="M38 84 Q60 108 82 84 Z" fill="#4a1424"/><path d="M42 85 L46 92 L50 86 L54 93 L58 86 L62 93 L66 86 L70 92 L74 86 L78 85Z" fill="#f6ead0"/>
+  <ellipse cx="60" cy="78" rx="6" ry="4" fill="#56288a"/>
+  <circle cx="47" cy="66" r="7" fill="#ffd23a"/><ellipse cx="47" cy="66" rx="2.5" ry="4.5" fill="#1c141f"/>
+  <circle cx="73" cy="66" r="8.5" fill="#1c141f"/><path d="M68 61 L78 71 M78 61 L68 71" stroke="#d02a42" stroke-width="3"/>
+  <path d="M38 57 L54 61 M82 57 L66 61" stroke="#56288a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="28" y="44" width="64" height="9" rx="3" fill="#d02a42"/>
+  <path d="M12 46 Q60 30 108 46 L96 42 Q60 4 24 42Z" fill="#1e1622"/><path d="M14 46 Q60 32 106 46" stroke="#efb03c" stroke-width="3" fill="none"/>
+  <circle cx="60" cy="27" r="6" fill="#f2e3c2"/><circle cx="58" cy="27" r="1.4"/><circle cx="62" cy="27" r="1.4"/>
+  <path d="M24 34 Q10 26 6 8 Q18 22 30 26Z M96 34 Q110 26 114 8 Q102 22 90 26Z" fill="#7d4c32"/>
+ </symbol>
+ <symbol id="face-piyouh" viewBox="0 0 120 120">
+  <path d="M30 60 L0 44 L30 76Z M90 60 L120 44 L90 76Z" fill="#a65fe2"/><path d="M26 62 L8 50 L26 72Z M94 62 L112 50 L94 72Z" fill="#d79af5"/>
+  <path d="M60 10 L54 32 L66 32Z M42 16 L40 36 L50 32Z M78 16 L80 36 L70 32Z" fill="#a65fe2"/>
+  <ellipse cx="60" cy="66" rx="36" ry="34" fill="#a65fe2"/>
+  <rect x="24" y="34" width="72" height="9" rx="4" fill="#d02a42"/>
+  <ellipse cx="46" cy="60" rx="11" ry="12" fill="#fff"/><ellipse cx="74" cy="60" rx="11" ry="12" fill="#fff"/>
+  <circle cx="47" cy="61" r="6" fill="#6d2bb0"/><circle cx="73" cy="61" r="6" fill="#6d2bb0"/><circle cx="47" cy="61" r="3" fill="#140c1c"/><circle cx="73" cy="61" r="3" fill="#140c1c"/><circle cx="44" cy="57" r="1.8" fill="#fff"/><circle cx="70" cy="57" r="1.8" fill="#fff"/>
+  <path d="M34 80 Q60 112 86 80 Z" fill="#4a1424"/><path d="M38 81 L42 88 L46 82 L50 89 L54 82 L58 89 L62 82 L66 89 L70 82 L74 89 L78 82 L82 81Z" fill="#f6ead0"/>
+  <ellipse cx="60" cy="74" rx="5" ry="3.5" fill="#7a3cb5"/>
+ </symbol>
+</defs></svg>
+<header><a class="logo" href="/" aria-label="Accueil"><svg viewBox="0 0 40 36" fill="none"><path d="M3 5h5l5 20h19l5-15H10" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="15" cy="31" r="3" fill="currentColor"/><circle cx="30" cy="31" r="3" fill="currentColor"/></svg><span>L’ANCIEN <em>&amp;</em> PIYOUH<small>LES JEUX DE LA CHAÎNE</small></span></a><div class="headright"><span class="episode">ÉPISODE 02 · LA GRANDE COURSE</span><button id="sound" class="iconbutton" title="Activer ou couper le son">SON : OUI</button><button id="fullscreen" class="iconbutton" title="Plein écran">⛶</button></div></header>
+
+<section id="menu" class="panel menu">
+ <div class="eyebrow"><span>2 JOUEURS</span> DEUX CADDIES. ZÉRO ASSURANCE.</div>
+ <h1>PAPA,<br><span>FREINE !</span><b class="two">2</b></h1>
+ <p class="pitch">La grande course des gobelins.</p>
+ <div id="entry"><label class="fieldlabel" for="name">QUI ES-TU ?</label>
+  <div class="identity"><button class="preset selected" data-name="L’Ancien"><svg><use href="#face-ancien"/></svg>L’Ancien</button><button class="preset" data-name="Piyouh"><svg><use href="#face-piyouh"/></svg>Piyouh</button></div>
+  <input id="name" value="L’Ancien" maxlength="22" aria-label="Ton pseudo" autocomplete="nickname">
+  <button id="connect" class="primary">MONTER DANS LE CADDIE <span>↗</span></button><p class="smallprint">Un PC chacun (même box) ou à deux sur le même clavier.</p></div>
+ <div id="lobby" hidden>
+  <div class="crew" id="crew"></div>
+  <label class="fieldlabel">LE MODE DE JEU</label>
+  <div class="modes"><button class="mode selected" data-mode="race"><b>🏁 LA COURSE</b><small>Chacun son caddie. Le meilleur score au garage gagne.</small></button><button class="mode" data-mode="chain"><b>⛓ ENCHAÎNÉS</b><small>Les deux caddies attachés. 8 courses à ramener ensemble.</small></button></div>
+  <label class="fieldlabel">COMMENT ON JOUE ?</label>
+  <div class="setups"><button id="local" class="primary">2 JOUEURS · 1 CLAVIER <span>↗</span></button><button id="start" class="primary alt">2 PC EN RÉSEAU <span>↗</span></button></div>
+  <p id="waiting" class="smallprint"></p>
+  <div class="lobbyactions"><button id="practice" class="textbutton">S’entraîner en solo</button><button id="swap" class="textbutton">⇄ Échanger les caddies</button></div>
+  <div class="joinbox"><label class="fieldlabel">POUR JOUER EN RÉSEAU, SUR LE PC DE PIYOUH :</label><div><code id="joinurl">Recherche de l’adresse…</code><button id="copy" aria-label="Copier l’adresse">COPIER</button></div></div>
+ </div>
+ <p id="connectionerror" role="alert"></p>
+</section>
+<aside id="keyshelp" class="panel keys">
+ <div class="keycol"><h3><svg><use href="#face-ancien"/></svg>L’ANCIEN</h3><p><kbd>Q</kbd><kbd>D</kbd> diriger</p><p><kbd>Z</kbd> ou <kbd>ESPACE</kbd> sauter</p><p><kbd>S</kbd> freiner</p><p><kbd>MAJ</kbd> soda turbo</p><p><kbd>E</kbd> baguette</p></div>
+ <div class="keycol p2"><h3><svg><use href="#face-piyouh"/></svg>PIYOUH</h3><p><kbd>←</kbd><kbd>→</kbd> diriger</p><p><kbd>↑</kbd> sauter</p><p><kbd>↓</kbd> freiner</p><p><kbd>MAJ</kbd> droite : soda</p><p><kbd>ENTRÉE</kbd> baguette</p></div>
+ <small>En réseau, chacun utilise les touches qu’il préfère.<br>Sautez par-dessus les obstacles ! Les tremplins font faire un tour complet.</small>
+</aside>
+
+<div id="hud" hidden>
+ <div class="route"><div class="chapter"><span id="chapter">01 / LE PARKING</span><b id="distance">6 000 M</b></div><div class="routebar"><i class="marker m0" id="m0"><svg><use href="#face-ancien"/></svg></i><i class="marker m1" id="m1"><svg><use href="#face-piyouh"/></svg></i><span class="flagend">🏁</span></div></div>
+ <div class="pcard p0" id="p0"><svg class="face"><use href="#face-ancien"/></svg><div class="pinfo"><div class="pname"><span class="nm">L’ANCIEN</span><span class="tag"></span></div>
+  <div class="row"><span class="lbl">CADDIE</span><div class="meter"><i class="hp"></i></div><b class="hpn">100</b></div>
+  <div class="row"><span class="lbl">FREIN</span><div class="meter heat"><i class="heatb"></i></div></div>
+  <div class="row big"><span><b class="gro">0</b> 🛒</span><span><b class="sod">1</b> 🥤</span><span><b class="amm">3</b> 🥖</span><span class="spd"><b>0</b> km/h</span></div>
+  <div class="keys1"></div></div></div>
+ <div class="pcard p1" id="p1"><svg class="face"><use href="#face-piyouh"/></svg><div class="pinfo"><div class="pname"><span class="nm">PIYOUH</span><span class="tag"></span></div>
+  <div class="row"><span class="lbl">CADDIE</span><div class="meter"><i class="hp"></i></div><b class="hpn">100</b></div>
+  <div class="row"><span class="lbl">FREIN</span><div class="meter heat"><i class="heatb"></i></div></div>
+  <div class="row big"><span><b class="gro">0</b> 🛒</span><span><b class="sod">1</b> 🥤</span><span><b class="amm">3</b> 🥖</span><span class="spd"><b>0</b> km/h</span></div>
+  <div class="keys1"></div></div></div>
+ <div id="teambox" hidden><small>COURSES DE L’ÉQUIPE</small><b id="teamgro">0</b><em>/ 8</em></div>
+ <div id="banner"></div><div id="countdown"></div><div id="callout"></div><small id="timer">00:00</small>
+ <button id="pausebutton" class="pausebutton">Ⅱ PAUSE</button>
+ <div id="touchui" hidden>
+  <div class="tgroup tleft"><button class="tbtn" data-t="left" aria-label="Gauche">◀</button><button class="tbtn" data-t="right" aria-label="Droite">▶</button></div>
+  <div class="tgroup tright"><div class="trow"><button class="tbtn sm" data-t="boost" aria-label="Soda">🥤</button><button class="tbtn sm" data-t="throw" aria-label="Baguette">🥖</button></div><div class="trow"><button class="tbtn brk" data-t="brake" aria-label="Frein">FREIN</button><button class="tbtn jmp" data-t="jump" aria-label="Sauter">SAUT</button></div></div>
+ </div>
+</div>
+<section id="pause" class="modal" hidden><div class="dialog"><span class="eyebrow">PETITE PAUSE AU BORD DE LA ROUTE</span><h2>ON RESPIRE.</h2><p id="pausetext">Les œufs attendront.</p><button id="resume" class="primary">ON REPART ↗</button><button id="back" class="textbutton">Retour au menu</button></div></section>
+<section id="results" class="modal" hidden><div class="dialog resultdialog"><span class="eyebrow" id="resultkind">RÉSULTATS</span><div id="stars">★★★</div><h2 id="resulttitle"></h2><p id="resultquip"></p><div id="resultstats"></div><button id="again" class="primary">REVANCHE ! ↗</button><div class="lobbyactions"><button id="swapend" class="textbutton">⇄ Échanger les caddies</button><button id="backend" class="textbutton">Retour au menu</button></div></div></section>
+<div id="toast" role="status"></div><div id="fatal" class="modal" hidden><div class="dialog"><h2>PETIT SOUCI TECHNIQUE.</h2><p id="fataltext"></p><button onclick="location.reload()" class="primary">RÉESSAYER ↗</button></div></div>
+<script src="sim.js"></script><script src="render.js"></script><script src="client.js"></script></body></html>
