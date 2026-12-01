@@ -142,7 +142,9 @@ function stepCart(s,c,inp,dt){
  const desired=steer*(4.2+c.speed*.22)*(grounded?1:.62)*(c.wet>0?.7:1);
  c.vx+=(desired-c.vx)*Math.min(1,dt*(grounded?4.6:2.1));c.x+=c.vx*dt;
  c.lean+=(steer*.22-c.lean)*Math.min(1,dt*8);
- const offroad=Math.abs(c.x)>ROAD+.2&&!(shortcut(c.s)&&c.x>11&&c.x<17.8);
+ const inShortcut=shortcut(c.s)&&c.x>ROAD&&c.x<17.6;
+ const offroad=Math.abs(c.x)>ROAD+.15&&!inShortcut;
+ const outOfBounds=(!inShortcut&&Math.abs(c.x)>13.2)||(inShortcut&&c.x>18.2);
  const topSpeed=24+diff*7,boostSpeed=topSpeed+8;
  const acc=grounded?(2.4+diff*.9-c.speed*.038+(c.turbo>0?7.5:0)-(braking?12:0)-(offroad?6:0)):-c.speed*.01;
  c.speed=clamp(c.speed+acc*dt,0,c.turbo>0?boostSpeed:topSpeed);
@@ -181,7 +183,8 @@ function stepCart(s,c,inp,dt){
    event(s,d.spin?'spinhit':'crash',{cart:c.id,object:o.id,lost,kind:o.kind});
   }
  }
- if(offroad&&c.speed>3&&c.invincible<=0&&Math.abs(c.x)>17.2){c.hp=Math.max(0,c.hp-4);c.invincible=1;event(s,'bump',{cart:c.id});}
+ if(outOfBounds){c.hp=0;c.done='broken';c.finishTime=s.elapsed;event(s,'out',{cart:c.id});return;}
+ if(offroad&&c.invincible<=0){c.hp=Math.max(0,c.hp-12);c.invincible=.7;c.vx+=(c.x>0?-1:1)*5.5;c.speed*=.85;event(s,'edge',{cart:c.id});}
  if(c.hp<=0){c.done='broken';c.finishTime=s.elapsed;event(s,'broken',{cart:c.id});return;}
  if(c.s>=LENGTH&&c.s<LENGTH+28&&c.speed<3.5&&Math.abs(c.x)<7.5){c.done='garage';c.finishTime=s.elapsed;c.rank=++s.finishers;c.cheer=99;event(s,'garage',{cart:c.id,rank:c.rank});}
  else if(c.s>LENGTH+42){c.done='salon';c.finishTime=s.elapsed;event(s,'salon',{cart:c.id});}

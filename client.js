@@ -17,7 +17,7 @@ function audio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioCont
 function tone(f,d=.15,type='triangle',volume=.2,end){if(!ac||muted)return;const o=ac.createOscillator(),v=ac.createGain(),now=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,now);if(end)o.frequency.exponentialRampToValueAtTime(end,now+d);v.gain.setValueAtTime(volume,now);v.gain.exponentialRampToValueAtTime(.001,now+d);o.connect(v);v.connect(master);o.start();o.stop(now+d+.02);}
 function soundEvent(e){
  if(e.type==='pickup'){tone(660,.12,'sine',.4);setTimeout(()=>tone(990,.15,'sine',.25),70);}
- else if(e.type==='crash'||e.type==='bump'||e.type==='cartbump'||e.type==='spinhit')tone(95,.28,'sawtooth',.24,35);
+ else if(e.type==='crash'||e.type==='bump'||e.type==='cartbump'||e.type==='spinhit'||e.type==='edge'||e.type==='out')tone(95,.28,'sawtooth',.24,35);
  else if(e.type==='fall')tone(220,.4,'sine',.28,55);
  else if(e.type==='jump')tone(260,.2,'sine',.28,580);
  else if(e.type==='ramp')tone(220,.35,'sine',.32,760);
@@ -135,6 +135,8 @@ function receive(s){
   else if(e.type==='crash'){callout(`${who} A TAPÉ UN OBSTACLE !${e.lost?` −${e.lost} COURSE${e.lost>1?'S':''}`:''}`);$('flash').style.opacity='.22';setTimeout(()=>$('flash').style.opacity='0',140);}
   else if(e.type==='fall'){callout(`${who} EST TOMBÉ DANS UN TROU !`);$('flash').style.opacity='.26';setTimeout(()=>$('flash').style.opacity='0',160);}
   else if(e.type==='spinhit'){callout(`${who} S’EST FAIT BALAYER PAR LE PIÈGE !`);$('flash').style.opacity='.26';setTimeout(()=>$('flash').style.opacity='0',160);}
+  else if(e.type==='edge'){callout(`${who} TOUCHE LE BORD ! −12%`);$('flash').style.opacity='.2';setTimeout(()=>$('flash').style.opacity='0',120);}
+  else if(e.type==='out'){callout(`${who} EST SORTI DE LA ROUTE !`);$('flash').style.opacity='.35';setTimeout(()=>$('flash').style.opacity='0',220);}
   else if(e.type==='trick')callout(`${who} : SUPER FIGURE ! +250 PTS`);
   else if(e.type==='yank')callout('LA CHAÎNE TIRE ! SYNCHRONISEZ-VOUS !');
   else if(e.type==='overheat')callout(`${who} : LE FREIN SURCHAUFFE !`);
